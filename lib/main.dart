@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'screens/chat_screen.dart';
+import 'screens/decision_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const PodejmowatoinatorApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class PodejmowatoinatorApp extends StatelessWidget {
+  const PodejmowatoinatorApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -14,10 +14,10 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Podejmowatoinator',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
       ),
-      home: ChatScreen(),
+      home: const DecisionScreen(),
     );
   }
 }
