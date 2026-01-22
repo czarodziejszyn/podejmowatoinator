@@ -84,7 +84,6 @@ class _DecisionScreenState extends State<DecisionScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ===== LOGO =====
             Center(
               child: Column(
                 children: [
@@ -99,7 +98,6 @@ class _DecisionScreenState extends State<DecisionScreen> {
             const SizedBox(height: 32),
 
 
-            // ===== PROBLEM =====
             const Text(
               "Jaki problem chcesz rozwiązać?",
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
@@ -115,7 +113,6 @@ class _DecisionScreenState extends State<DecisionScreen> {
 
             const SizedBox(height: 20),
 
-            // ===== OPCJE =====
             const Text(
               "Opcje do wyboru",
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
@@ -159,7 +156,6 @@ class _DecisionScreenState extends State<DecisionScreen> {
 
             const SizedBox(height: 24),
 
-            // ===== PRZYCISK =====
             SizedBox(
               width: double.infinity,
               height: 52,
@@ -193,9 +189,6 @@ class _DecisionScreenState extends State<DecisionScreen> {
   }
 }
 
-// =======================================================
-// ===== WIDOK WYNIKU (OSOBNY WIDGET, POZA STATE!) =====
-// =======================================================
 
 class _DecisionResultView extends StatelessWidget {
   final DecisionResult result;
@@ -212,7 +205,6 @@ class _DecisionResultView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ===== WYBÓR =====
             Text(
               "PROPOZYCJA",
               style: Theme.of(context).textTheme.titleMedium,
@@ -228,7 +220,6 @@ class _DecisionResultView extends StatelessWidget {
 
             const SizedBox(height: 16),
 
-            // ===== UZASADNIENIE =====
             Text(
               "Dlaczego?",
               style: Theme.of(context).textTheme.titleMedium,
@@ -242,7 +233,6 @@ class _DecisionResultView extends StatelessWidget {
 
             const SizedBox(height: 16),
 
-            // ===== ALTERNATYWY =====
             Text(
               "Alternatywy",
               style: Theme.of(context).textTheme.titleMedium,
