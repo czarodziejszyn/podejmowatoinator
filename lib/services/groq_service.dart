@@ -41,24 +41,33 @@ class GroqService {
     );
 
     if (response.statusCode != 200) {
-      throw Exception("Błąd API Groq");
+      throw Exception("Błąd API Groq: ${response.body}");
     }
 
     final data = jsonDecode(response.body);
-    final content =
-        data['choices'][0]['message']['content'];
+    final content = data['choices'][0]['message']['content'];
 
     final jsonResult = jsonDecode(content);
     return DecisionResult.fromJson(jsonResult);
   }
 
   String _buildPrompt(String problem, List<String> options) {
+    // ⬅️ NOWE: aktualna godzina
+    final now = DateTime.now();
+    final hour = now.hour;
+    final minute = now.minute.toString().padLeft(2, '0');
+
     final optionsText = options.asMap().entries.map(
       (e) => "${e.key + 1}. ${e.value}",
     ).join("\n");
 
     return '''
 Podejmij decyzję.
+
+Kontekst czasowy:
+Aktualna godzina to $hour:$minute.
+Jeśli ma to sens, uwzględnij porę dnia w podejmowaniu decyzji
+(np. poziom energii, późna pora, pora posiłku).
 
 Zasady:
 - wybierz DOKŁADNIE JEDNĄ opcję
